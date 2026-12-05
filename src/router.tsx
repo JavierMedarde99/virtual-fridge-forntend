@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from '@/components/AppLayout';
 import { RequireAuth } from '@/components/RequireAuth';
 import { LoginPage } from '@/routes/LoginPage';
+import { PantryPage } from '@/routes/PantryPage';
 import { RegisterPage } from '@/routes/RegisterPage';
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -21,7 +22,7 @@ export function AppRoutes() {
           </RequireAuth>
         }
       >
-        <Route path="/pantry" element={<PlaceholderPage title="Nevera" />} />
+        <Route path="/pantry" element={<PantryPage />} />
         <Route path="/shopping" element={<PlaceholderPage title="Lista de la compra" />} />
         <Route path="/recipes" element={<PlaceholderPage title="Recetas" />} />
         <Route path="/recipes/:id" element={<PlaceholderPage title="Receta" />} />
