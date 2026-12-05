@@ -10,10 +10,6 @@ import { RegisterPage } from '@/routes/RegisterPage';
 import { SettingsPage } from '@/routes/SettingsPage';
 import { ShoppingPage } from '@/routes/ShoppingPage';
 
-function PlaceholderPage({ title }: { title: string }) {
-  return <h1 className="text-xl font-semibold text-neutral-900">{title}</h1>;
-}
-
 export function AppRoutes() {
   return (
     <Routes>
