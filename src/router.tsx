@@ -3,6 +3,9 @@ import { AppLayout } from '@/components/AppLayout';
 import { RequireAuth } from '@/components/RequireAuth';
 import { LoginPage } from '@/routes/LoginPage';
 import { PantryPage } from '@/routes/PantryPage';
+import { RecipeDetailPage } from '@/routes/RecipeDetailPage';
+import { RecipeFormPage } from '@/routes/RecipeFormPage';
+import { RecipeListPage } from '@/routes/RecipeListPage';
 import { RegisterPage } from '@/routes/RegisterPage';
 import { ShoppingPage } from '@/routes/ShoppingPage';
 
@@ -25,8 +28,10 @@ export function AppRoutes() {
       >
         <Route path="/pantry" element={<PantryPage />} />
         <Route path="/shopping" element={<ShoppingPage />} />
-        <Route path="/recipes" element={<PlaceholderPage title="Recetas" />} />
-        <Route path="/recipes/:id" element={<PlaceholderPage title="Receta" />} />
+        <Route path="/recipes" element={<RecipeListPage />} />
+        <Route path="/recipes/new" element={<RecipeFormPage />} />
+        <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+        <Route path="/recipes/:id/edit" element={<RecipeFormPage />} />
         <Route path="/settings" element={<PlaceholderPage title="Ajustes" />} />
       </Route>
 
