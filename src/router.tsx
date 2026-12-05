@@ -7,6 +7,7 @@ import { RecipeDetailPage } from '@/routes/RecipeDetailPage';
 import { RecipeFormPage } from '@/routes/RecipeFormPage';
 import { RecipeListPage } from '@/routes/RecipeListPage';
 import { RegisterPage } from '@/routes/RegisterPage';
+import { SettingsPage } from '@/routes/SettingsPage';
 import { ShoppingPage } from '@/routes/ShoppingPage';
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -32,7 +33,7 @@ export function AppRoutes() {
         <Route path="/recipes/new" element={<RecipeFormPage />} />
         <Route path="/recipes/:id" element={<RecipeDetailPage />} />
         <Route path="/recipes/:id/edit" element={<RecipeFormPage />} />
-        <Route path="/settings" element={<PlaceholderPage title="Ajustes" />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/pantry" replace />} />
