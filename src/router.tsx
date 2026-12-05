@@ -4,6 +4,7 @@ import { RequireAuth } from '@/components/RequireAuth';
 import { LoginPage } from '@/routes/LoginPage';
 import { PantryPage } from '@/routes/PantryPage';
 import { RegisterPage } from '@/routes/RegisterPage';
+import { ShoppingPage } from '@/routes/ShoppingPage';
 
 function PlaceholderPage({ title }: { title: string }) {
   return <h1 className="text-xl font-semibold text-neutral-900">{title}</h1>;
@@ -23,7 +24,7 @@ export function AppRoutes() {
         }
       >
         <Route path="/pantry" element={<PantryPage />} />
-        <Route path="/shopping" element={<PlaceholderPage title="Lista de la compra" />} />
+        <Route path="/shopping" element={<ShoppingPage />} />
         <Route path="/recipes" element={<PlaceholderPage title="Recetas" />} />
         <Route path="/recipes/:id" element={<PlaceholderPage title="Receta" />} />
         <Route path="/settings" element={<PlaceholderPage title="Ajustes" />} />
