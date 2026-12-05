@@ -98,7 +98,15 @@ export function RecipeFormPage() {
       const amount = parseAmount(ingredient.amount);
       return ingredient.name.trim() !== '' && Number.isFinite(amount) && amount > 0;
     });
-    if (validIngredients.length === 0) {
+    const hasIncompleteIngredient = ingredients.some((ingredient) => {
+      const hasName = ingredient.name.trim() !== '';
+      const amount = parseAmount(ingredient.amount);
+      const hasAmount = ingredient.amount.trim() !== '' && Number.isFinite(amount) && amount > 0;
+      return (hasName || ingredient.amount.trim() !== '') && !(hasName && hasAmount);
+    });
+    if (hasIncompleteIngredient) {
+      nextErrors.ingredients = 'Completa nombre y cantidad en cada ingrediente';
+    } else if (validIngredients.length === 0) {
       nextErrors.ingredients = 'Añade al menos un ingrediente';
     }
 

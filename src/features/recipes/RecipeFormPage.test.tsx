@@ -27,6 +27,21 @@ describe('RecipeFormPage', () => {
     expect(createRecipe).not.toHaveBeenCalled();
   });
 
+  it('no guarda ingredientes a medias', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<RecipeFormPage />, { route: '/recipes/new' });
+
+    await user.type(screen.getByLabelText('Nombre de la receta'), 'Tortilla');
+    await user.type(screen.getByLabelText('Ingrediente 1'), 'Huevo');
+    await user.type(screen.getByLabelText('Paso 1'), 'Batir los huevos');
+    await user.click(screen.getByRole('button', { name: 'Guardar receta' }));
+
+    expect(
+      await screen.findByText('Completa nombre y cantidad en cada ingrediente'),
+    ).toBeInTheDocument();
+    expect(createRecipe).not.toHaveBeenCalled();
+  });
+
   it('crea una receta con ingredientes y pasos válidos', async () => {
     vi.mocked(createRecipe).mockResolvedValue({
       id: 'recipe-1',
