@@ -58,8 +58,13 @@ export interface AddMissingResult {
   added: AddedLine[];
 }
 
-export function fetchRecipes(): Promise<RecipeSummary[]> {
-  return apiClient<RecipeSummary[]>('/api/v1/recipes');
+interface RecipeListResponse {
+  recipes: RecipeSummary[];
+}
+
+export async function fetchRecipes(): Promise<RecipeSummary[]> {
+  const response = await apiClient<RecipeListResponse>('/api/v1/recipes');
+  return response.recipes;
 }
 
 export function fetchRecipe(id: string): Promise<RecipeView> {
